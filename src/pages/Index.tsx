@@ -565,6 +565,7 @@ const Index = () => {
               dueDate.setDate(dueDate.getDate() + 10);
 
               const invoiceData = {
+                customer_id: quotation.customer_id,
                 customer_name: customer.name,
                 customer_email: customer.email || "",
                 customer_phone: customer.phone || "",
@@ -589,9 +590,22 @@ const Index = () => {
 
               const newInvoice = await addInvoice(invoiceData, invoiceSettings.prefix);
               if (newInvoice) {
-                // Update quotation status to "invoiced"
-                await updateQuotation(quotationId, { status: "invoiced" });
-                
+                // Keep an explicit link so reverting the quotation can remove only its own invoice.
+                const linkedQuotation = await updateQuotation(quotationId, {
+                  status: "invoiced",
+                  invoice_id: newInvoice.id
+                } as any);
+
+                if (!linkedQuotation) {
+                  await deleteInvoice(newInvoice.id);
+                  toast({
+                    title: "Could not complete conversion",
+                    description: "The invoice was rolled back because the quotation could not be linked.",
+                    variant: "destructive"
+                  });
+                  return;
+                }
+
                 toast({
                   title: "Invoice created",
                   description: `Invoice ${newInvoice.invoice_number} has been created from quotation ${quotation.quotation_number}.`
@@ -600,6 +614,44 @@ const Index = () => {
               }
             }}
             onUpdateStatus={async (quotationId, status) => {
+              const quotation = quotations.find(q => q.id === quotationId);
+              if (!quotation) return;
+
+              if (status === "sent" && quotation.status === "invoiced") {
+                const linkedInvoiceId = (quotation as any).invoice_id as string | null | undefined;
+
+                if (linkedInvoiceId) {
+                  const confirmed = window.confirm(
+                    "Changing this quotation to Sent will permanently delete its linked invoice. Continue?"
+                  );
+                  if (!confirmed) return;
+
+                  const deleted = await deleteInvoice(linkedInvoiceId);
+                  if (!deleted) {
+                    toast({
+                      title: "Invoice was not deleted",
+                      description: "The quotation status was not changed. Check whether the invoice has linked payments.",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                }
+
+                const reverted = await updateQuotation(quotationId, {
+                  status: "sent",
+                  invoice_id: null
+                } as any);
+                if (reverted) {
+                  toast({
+                    title: "Quotation reverted to Sent",
+                    description: linkedInvoiceId
+                      ? "Its linked invoice was deleted."
+                      : "No linked invoice was recorded for this older conversion, so only the quotation status was changed."
+                  });
+                }
+                return;
+              }
+
               const updated = await updateQuotation(quotationId, { status });
               if (updated) {
                 toast({
