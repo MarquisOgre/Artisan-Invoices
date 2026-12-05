@@ -281,20 +281,8 @@ const QuotationList = ({
                             }
                           }}>
                             <Printer className="mr-2 h-4 w-4" />
-                            Print
+                            Fabric Code
                           </DropdownMenuItem>
-                          {quotation.status !== "invoiced" && (
-                            <DropdownMenuItem onClick={() => onQuotationToInvoice(quotation.id)}>
-                              <FileText className="mr-2 h-4 w-4" />
-                              Quotation to Invoice
-                            </DropdownMenuItem>
-                          )}
-                          {quotation.status === "sent" && (
-                            <DropdownMenuItem onClick={() => onSendToCustomer?.(quotation.id)}>
-                              <Send className="mr-2 h-4 w-4" />
-                              Send to Customer
-                            </DropdownMenuItem>
-                          )}
                           <DropdownMenuItem 
                             className="text-destructive" 
                             onClick={() => {
@@ -351,9 +339,7 @@ const QuotationList = ({
                           window.setTimeout(finish, 5000);
                         })));
                         printWindow.focus(); printWindow.print();
-                      }}><Printer className="mr-2 h-4 w-4" />Print</DropdownMenuItem>
-                      {quotation.status !== "invoiced" && <DropdownMenuItem onClick={() => onQuotationToInvoice(quotation.id)}><FileText className="mr-2 h-4 w-4" />Quotation to Invoice</DropdownMenuItem>}
-                      {quotation.status === "sent" && <DropdownMenuItem onClick={() => onSendToCustomer?.(quotation.id)}><Send className="mr-2 h-4 w-4" />Send to Customer</DropdownMenuItem>}
+                      }}><Printer className="mr-2 h-4 w-4" />Fabric Code</DropdownMenuItem>
                       <DropdownMenuItem className="text-destructive" onClick={() => onDelete(quotation.id)}><Trash2 className="mr-2 h-4 w-4" />Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
