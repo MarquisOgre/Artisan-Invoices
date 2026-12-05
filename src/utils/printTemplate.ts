@@ -78,9 +78,9 @@ const generateStyles = () => `
       left: 0;
       top: 50%;
       display: block;
-      height: 58px;
-      width: 58px;
-      max-width: 58px;
+      height: 96px;
+      width: 96px;
+      max-width: 96px;
       object-fit: contain;
       object-position: center;
       transform: translateY(-50%);
