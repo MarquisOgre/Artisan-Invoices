@@ -28,8 +28,8 @@ const getTaxRate = (taxType: string) => {
 };
 
 const generateCommonHeader = (title: string, companySettings: CompanySettings) => {
-  // Always use the bundled public logo so print output does not depend on Settings.
-  const logoUrl = new URL("/logo.png", window.location.origin).href;
+  // Use the icon-only favicon in printed invoices and quotations (no wordmark).
+  const logoUrl = new URL("/favicon.png", window.location.origin).href;
 
   return `
   <div class="header">
@@ -78,11 +78,11 @@ const generateStyles = () => `
       left: 0;
       top: 50%;
       display: block;
-      height: 100px;
-      width: 180px;
-      max-width: 180px;
+      height: 58px;
+      width: 58px;
+      max-width: 58px;
       object-fit: contain;
-      object-position: left center;
+      object-position: center;
       transform: translateY(-50%);
     }
 
