@@ -482,6 +482,7 @@ export type Database = {
           discount: number | null
           gst_amount: number | null
           id: string
+          invoice_id: string | null
           items: Json
           notes: string | null
           quotation_date: string
@@ -510,6 +511,7 @@ export type Database = {
           discount?: number | null
           gst_amount?: number | null
           id?: string
+          invoice_id?: string | null
           items?: Json
           notes?: string | null
           quotation_date: string
@@ -538,6 +540,7 @@ export type Database = {
           discount?: number | null
           gst_amount?: number | null
           id?: string
+          invoice_id?: string | null
           items?: Json
           notes?: string | null
           quotation_date?: string
@@ -552,6 +555,13 @@ export type Database = {
           valid_until?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "quotations_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "quotations_customer_id_fkey"
             columns: ["customer_id"]
