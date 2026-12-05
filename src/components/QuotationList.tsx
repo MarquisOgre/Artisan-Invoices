@@ -93,22 +93,39 @@ const QuotationList = ({
     };
   });
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, quotationId?: string) => {
     const statusLower = status?.toLowerCase() || 'sent';
     const variants: Record<string, any> = {
-      sent: { variant: "outline", label: "Sent" },
+      sent: { variant: "default", label: "Sent", className: "bg-blue-600 text-white hover:bg-blue-700" },
       accepted: { variant: "default", label: "Accepted", className: "bg-success text-success-foreground" },
       rejected: { variant: "destructive", label: "Rejected" },
       expired: { variant: "secondary", label: "Expired", className: "bg-muted text-muted-foreground" },
-      invoiced: { variant: "default", label: "Invoiced", className: "bg-primary text-primary-foreground" }
+      invoiced: { variant: "default", label: "Invoiced", className: "bg-green-600 text-white hover:bg-green-700" }
     };
-    
+
     const config = variants[statusLower] || variants.sent;
-    return (
+    const badge = (
       <Badge variant={config.variant} className={config.className}>
         {config.label}
       </Badge>
     );
+
+    if (quotationId && (statusLower === "sent" || statusLower === "invoiced")) {
+      const nextStatus = statusLower === "sent" ? "invoiced" : "sent";
+      return (
+        <button
+          type="button"
+          className="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          onClick={() => onUpdateStatus(quotationId, nextStatus)}
+          aria-label={`Change quotation status from ${config.label} to ${variants[nextStatus].label}`}
+          title={`Click to mark as ${variants[nextStatus].label}`}
+        >
+          {badge}
+        </button>
+      );
+    }
+
+    return badge;
   };
 
   const filteredQuotations = displayQuotations.filter(quotation => {
@@ -203,7 +220,7 @@ const QuotationList = ({
                     <TableCell>{quotation.customer}</TableCell>
                     <TableCell>{quotation.shirtSizes}</TableCell>
                     <TableCell>₹{quotation.amount.toLocaleString()}</TableCell>
-                    <TableCell>{getStatusBadge(quotation.status)}</TableCell>
+                    <TableCell>{getStatusBadge(quotation.status, quotation.id)}</TableCell>
                     <TableCell>{quotation.date}</TableCell>
                     <TableCell>{quotation.validUntil}</TableCell>
                     <TableCell className="text-right">
@@ -300,7 +317,7 @@ const QuotationList = ({
                     <p className="break-words font-semibold">{quotation.quotationNumber || "Quotation"}</p>
                     <p className="mt-1 break-words text-sm text-muted-foreground">{quotation.customer}</p>
                   </div>
-                  {getStatusBadge(quotation.status)}
+                  {getStatusBadge(quotation.status, quotation.id)}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
                   <div><p className="text-xs text-muted-foreground">Amount</p><p className="mt-1 font-semibold">₹{quotation.amount.toLocaleString("en-IN")}</p></div>
