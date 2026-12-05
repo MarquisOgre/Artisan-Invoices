@@ -417,56 +417,6 @@ const InvoiceList = ({
                               <Edit className="mr-2 h-4 w-4" />
                               Edit
                             </DropdownMenuItem>
-                            <DropdownMenuItem onClick={async () => {
-                              const { generateInvoicePrintHTML } = await import('@/utils/printTemplate');
-                              const printWindow = window.open('', '_blank');
-                              if (printWindow) {
-                                const invoiceHtml = generateInvoicePrintHTML(invoice.fullInvoice, companySettings, invoiceSettings.termsAndConditions, invoiceSettings.showFabricFeatures !== false);
-                                printWindow.document.write(invoiceHtml);
-                                printWindow.document.close();
-
-                                // Wait for the logo and other images before opening print preview.
-                                const images = Array.from(printWindow.document.images);
-                                await Promise.all(images.map((img) => new Promise<void>((resolve) => {
-                                  let settled = false;
-                                  const finish = () => {
-                                    if (settled) return;
-                                    settled = true;
-                                    window.clearTimeout(timeout);
-                                    img.removeEventListener("load", finish);
-                                    img.removeEventListener("error", finish);
-                                    resolve();
-                                  };
-                                  const timeout = window.setTimeout(finish, 5000);
-                                  img.addEventListener("load", finish, { once: true });
-                                  img.addEventListener("error", finish, { once: true });
-                                  if (img.complete) finish();
-                                })));
-                                await Promise.all(images.map((img) =>
-                                  img.complete && img.naturalWidth > 0 && typeof img.decode === "function"
-                                    ? img.decode().catch(() => undefined)
-                                    : Promise.resolve()
-                                ));
-
-                                printWindow.focus();
-                                printWindow.print();
-                              }
-                            }}>
-                              <Receipt className="mr-2 h-4 w-4" />
-                              Print
-                            </DropdownMenuItem>
-                            {(invoice.status === "unpaid" || invoice.status === "sent") && (
-                              <DropdownMenuItem onClick={() => onSendReminder?.(invoice.id)}>
-                                <Send className="mr-2 h-4 w-4" />
-                                Send Reminder
-                              </DropdownMenuItem>
-                            )}
-                            {invoice.status !== "paid" && (
-                              <DropdownMenuItem onClick={() => onMarkAsPaid?.(invoice.id)}>
-                                <CheckCircle className="mr-2 h-4 w-4" />
-                                Mark as Paid
-                              </DropdownMenuItem>
-                            )}
                             <DropdownMenuItem 
                               className="text-destructive" 
                               onClick={() => {
@@ -510,23 +460,6 @@ const InvoiceList = ({
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild><Button size="sm" variant="secondary" aria-label={`More actions for ${invoice.invoiceNumber}`}><MoreHorizontal className="h-4 w-4" />More</Button></DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-52">
-                      <DropdownMenuItem onClick={async () => {
-                        const { generateInvoicePrintHTML } = await import('@/utils/printTemplate');
-                        const printWindow = window.open('', '_blank');
-                        if (!printWindow) return;
-                        printWindow.document.write(generateInvoicePrintHTML(invoice.fullInvoice, companySettings, invoiceSettings.termsAndConditions, invoiceSettings.showFabricFeatures !== false));
-                        printWindow.document.close();
-                        const images = Array.from(printWindow.document.images);
-                        await Promise.all(images.map(img => new Promise<void>(resolve => {
-                          if (img.complete) { resolve(); return; }
-                          const finish = () => { img.removeEventListener("load", finish); img.removeEventListener("error", finish); resolve(); };
-                          img.addEventListener("load", finish, { once: true }); img.addEventListener("error", finish, { once: true });
-                          window.setTimeout(finish, 5000);
-                        })));
-                        printWindow.focus(); printWindow.print();
-                      }}><Receipt className="mr-2 h-4 w-4" />Print</DropdownMenuItem>
-                      {(invoice.status === "unpaid" || invoice.status === "sent") && <DropdownMenuItem onClick={() => onSendReminder?.(invoice.id)}><Send className="mr-2 h-4 w-4" />Send Reminder</DropdownMenuItem>}
-                      {invoice.status !== "paid" && <DropdownMenuItem onClick={() => onMarkAsPaid?.(invoice.id)}><CheckCircle className="mr-2 h-4 w-4" />Mark as Paid</DropdownMenuItem>}
                       <DropdownMenuItem className="text-destructive" onClick={() => onDelete(invoice.id)}><Trash2 className="mr-2 h-4 w-4" />Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
