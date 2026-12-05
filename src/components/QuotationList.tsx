@@ -116,9 +116,15 @@ const QuotationList = ({
         <button
           type="button"
           className="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          onClick={() => onUpdateStatus(quotationId, nextStatus)}
+          onClick={() => {
+            if (statusLower === "sent") {
+              onQuotationToInvoice(quotationId);
+            } else {
+              onUpdateStatus(quotationId, "sent");
+            }
+          }}
           aria-label={`Change quotation status from ${config.label} to ${variants[nextStatus].label}`}
-          title={`Click to mark as ${variants[nextStatus].label}`}
+          title={statusLower === "sent" ? "Click to create an invoice" : "Click to delete the linked invoice and mark as Sent"}
         >
           {badge}
         </button>
