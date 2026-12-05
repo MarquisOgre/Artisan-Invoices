@@ -99,7 +99,7 @@ const QuotationDetails = ({ quotation, isOpen, onClose }: QuotationDetailsProps)
             onClick={handlePrint}
             variant="outline"
             size="sm"
-            className="absolute right-0"
+            className="absolute right-8"
           >
             <Printer className="mr-2 h-4 w-4" />
             Print
@@ -110,10 +110,19 @@ const QuotationDetails = ({ quotation, isOpen, onClose }: QuotationDetailsProps)
         
         <div className="space-y-6">
           {/* Company Details */}
-          <div className="text-center border-b-2 pb-4">
-            <h2 className="text-2xl font-bold">{companySettings.name || 'ARTISAN APPARELS'}</h2>
-            <p className="text-sm">{companySettings.address || 'HIG 9A, APHB Colony, Adoni'}</p>
-            <p className="text-sm font-semibold">GSTIN No - {companySettings.taxNumber || '37AGDPR6197G1ZW'}</p>
+          <div className="relative flex items-center justify-center border-b-2 pb-4 min-h-[80px]">
+            <img
+              src="/favicon.png"
+              alt="Artisan icon"
+              width={64}
+              height={64}
+              className="absolute left-0 h-16 w-16 object-contain"
+            />
+            <div className="text-center px-24">
+              <h2 className="text-2xl font-bold">{companySettings.name || 'ARTISAN APPARELS'}</h2>
+              <p className="text-sm">{companySettings.address || 'HIG 9A, APHB Colony, Adoni'}</p>
+              <p className="text-sm font-semibold">GSTIN No - {companySettings.taxNumber || '37AGDPR6197G1ZW'}</p>
+            </div>
           </div>
 
           {/* Quotation Info & Customer */}
