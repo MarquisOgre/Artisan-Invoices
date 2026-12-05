@@ -115,7 +115,7 @@ const InvoiceList = ({
   const getExportRows = () => [...filteredInvoices]
     .sort((a, b) => {
       const getSequence = (value: string) => {
-        const match = String(value || "").match(/\\/(\\d+)([A-Z]*)$/);
+        const match = String(value || "").match(/\/(\d+)([A-Z]*)$/);
         return match ? Number(match[1]) : -1;
       };
       const sequenceDifference = getSequence(b.invoiceNumber) - getSequence(a.invoiceNumber);
