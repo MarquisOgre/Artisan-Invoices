@@ -109,7 +109,20 @@ const InvoiceList = ({
     return Number(((gstAmount / subtotal) * 100).toFixed(2));
   };
 
-  const getExportRows = () => filteredInvoices.map(({ fullInvoice }) => ({
+  // Export invoice registers by invoice sequence (highest number first), not invoice date.
+  // This keeps 034, 033, 032 ... 029, 028 in the expected descending order
+  // even when an invoice was issued on a date that differs from its sequence.
+  const getExportRows = () => [...filteredInvoices]
+    .sort((a, b) => {
+      const getSequence = (value: string) => {
+        const match = String(value || "").match(/\\/(\\d+)([A-Z]*)$/);
+        return match ? Number(match[1]) : -1;
+      };
+      const sequenceDifference = getSequence(b.invoiceNumber) - getSequence(a.invoiceNumber);
+      if (sequenceDifference !== 0) return sequenceDifference;
+      return String(b.invoiceNumber || "").localeCompare(String(a.invoiceNumber || ""));
+    })
+    .map(({ fullInvoice }) => ({
     invoiceNumber: fullInvoice.invoice_number || "",
     customer: fullInvoice.customer_name || "",
     gstin: fullInvoice.customer_gst_no || "",
