@@ -242,18 +242,18 @@ const Dashboard = ({ quotations, invoices, customers, onCreateQuotation, onCreat
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4 bg-card p-4 rounded-lg border">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col items-stretch gap-3 rounded-lg border bg-card p-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:p-4">
+        <div className="flex min-w-0 items-center gap-2">
           <Label htmlFor="month-filter">Month:</Label>
           <Select value={selectedMonth.toString()} onValueChange={(value) => setSelectedMonth(parseInt(value))}>
-            <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full min-w-0 sm:w-36"><SelectValue /></SelectTrigger>
             <SelectContent>{MONTHS.map(month => <SelectItem key={month.value} value={month.value.toString()}>{month.label}</SelectItem>)}</SelectContent>
           </Select>
         </div>
         <div className="flex items-center gap-2">
           <Label htmlFor="year-filter">Year:</Label>
           <Select value={selectedYear.toString()} onValueChange={(value) => setSelectedYear(parseInt(value))}>
-            <SelectTrigger className="w-28"><SelectValue /></SelectTrigger>
+            <SelectTrigger className="w-full min-w-0 sm:w-28"><SelectValue /></SelectTrigger>
             <SelectContent>{[2023, 2024, 2025, 2026, 2027].map(year => <SelectItem key={year} value={year.toString()}>{year}</SelectItem>)}</SelectContent>
           </Select>
         </div>

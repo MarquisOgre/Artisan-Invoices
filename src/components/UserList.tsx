@@ -274,7 +274,8 @@ export const UserList = () => {
         ) : users.length === 0 ? (
           <div className="text-center py-4 text-muted-foreground">No users found</div>
         ) : (
-          <Table>
+          <div className="w-full overflow-x-auto overscroll-x-contain">
+          <Table className="min-w-[620px]">
             <TableHeader>
               <TableRow>
                 <TableHead>Username</TableHead>
@@ -411,6 +412,7 @@ export const UserList = () => {
               ))}
             </TableBody>
           </Table>
+          </div>
         )}
         <Dialog
           open={editDialogOpen}

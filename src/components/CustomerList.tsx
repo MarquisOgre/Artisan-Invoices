@@ -383,7 +383,7 @@ const CustomerList = ({ customers, onCreateNew, onViewCustomer, onEditCustomer, 
     <div className="space-y-6">
       {/* Header with Search */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative w-full min-w-0 sm:flex-1 sm:max-w-sm">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
           <Input
             placeholder="Search customers..."
@@ -392,7 +392,7 @@ const CustomerList = ({ customers, onCreateNew, onViewCustomer, onEditCustomer, 
             className="pl-10"
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <Button variant="outline" onClick={handlePrint}>
             <Printer className="mr-2 h-4 w-4" />
             Print
@@ -405,7 +405,7 @@ const CustomerList = ({ customers, onCreateNew, onViewCustomer, onEditCustomer, 
             <Download className="mr-2 h-4 w-4" />
             Export
           </Button>
-          <Button onClick={onCreateNew}>
+          <Button className="col-span-2 sm:col-span-1" onClick={onCreateNew}>
             <Users className="mr-2 h-4 w-4" />
             New Customer
           </Button>

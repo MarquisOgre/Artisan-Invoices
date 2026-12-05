@@ -287,7 +287,7 @@ const Settings = () => {
             />
           </div>
 
-          <div className="flex items-center justify-between rounded-lg border p-4">
+          <div className="flex flex-col items-start justify-between gap-3 rounded-lg border p-3 sm:flex-row sm:items-center sm:p-4">
             <div className="space-y-1">
               <Label htmlFor="showFabricFeatures">Display Fabric Feature Boxes</Label>
               <p className="text-sm text-muted-foreground">Show the six fabric specification boxes at the bottom of printed quotations and invoices.</p>
@@ -326,7 +326,7 @@ const Settings = () => {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-start justify-between gap-3">
             <div>
               <Label>Email Notifications</Label>
               <p className="text-sm text-muted-foreground">Receive notifications when invoices are paid</p>
@@ -358,7 +358,7 @@ const Settings = () => {
                 max="30"
                 value={notificationSettings.reminderDays}
                 onChange={(e) => handleNotificationChange("reminderDays", parseInt(e.target.value))}
-                className="w-24 mt-2"
+                className="mt-2 w-full max-w-24"
               />
               <p className="text-sm text-muted-foreground mt-1">
                 Send reminders {notificationSettings.reminderDays} days before invoice due date

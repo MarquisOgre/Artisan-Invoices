@@ -28,8 +28,8 @@ interface LayoutProps {
 }
 
 // Keep both global navigation bars visible while the page content scrolls.
-const HEADER_HEIGHT = 72;
-const FOOTER_HEIGHT = 48;
+const HEADER_HEIGHT = 64;
+const FOOTER_HEIGHT = 44;
 
 const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -56,10 +56,10 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
     <div className="h-dvh overflow-hidden bg-background">
       {/* Fixed Header Navigation */}
       <header
-        className="fixed top-0 left-0 right-0 z-50 bg-card border-b shadow-sm py-3"
+        className="fixed top-0 left-0 right-0 z-50 bg-card border-b shadow-sm py-2"
         style={{ height: HEADER_HEIGHT }}
       >
-        <div className="w-full h-full px-2.5">
+        <div className="w-full h-full px-3 sm:px-4">
           <div className="flex items-center h-full">
             <div className="flex items-center">
               <img
@@ -70,15 +70,15 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
                   // Use a single square sizing box; object-contain preserves the image's
                   // original aspect ratio and prevents stretching or cropping.
                   width: "180px",
-                  height: "64px",
-                  maxWidth: "min(240px, 35vw)",
-                  maxHeight: "64px",
+                  height: "48px",
+                  maxWidth: "min(180px, 48vw)",
+                  maxHeight: "48px",
                   flexShrink: 0,
                 }}
               />
             </div>
 
-            <nav className="hidden md:flex items-center space-x-1 ml-auto">
+            <nav className="hidden xl:flex items-center gap-0.5 ml-auto">
               {canManage && (
                 <Button
                   variant={currentPage === "dashboard" ? "default" : "ghost"}
@@ -165,13 +165,13 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
               </Button>
             </nav>
 
-            <div className="md:hidden ml-auto mr-1">
+            <div className="xl:hidden ml-auto mr-1">
               <NotificationBell />
             </div>
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden"
+              className="xl:hidden h-11 w-11"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -180,8 +180,8 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-72px)] overflow-y-auto border-t bg-card shadow-lg">
-            <div className="px-4 py-2 space-y-1">
+          <div className="xl:hidden absolute top-full left-0 right-0 z-50 max-h-[calc(100dvh-64px)] overflow-y-auto overscroll-contain border-t bg-card shadow-lg">
+            <div className="px-3 py-3 space-y-1 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
               {canManage && (
                 <Button
                   variant={currentPage === "dashboard" ? "default" : "ghost"}
@@ -292,10 +292,10 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
 
       {/* Scrollable page area. The padding reserves space for both fixed bars. */}
       <div
-        className="h-screen flex flex-col"
+        className="h-full min-h-0 flex flex-col"
         style={{ paddingTop: HEADER_HEIGHT, paddingBottom: FOOTER_HEIGHT }}
       >
-        <main className="flex-1 min-h-0 min-w-0 overflow-auto p-3 pb-14 sm:p-4 sm:pb-14 lg:p-6 lg:pb-14">
+        <main className="flex-1 min-h-0 min-w-0 overflow-auto overscroll-y-contain p-3 pb-16 sm:p-4 sm:pb-14 lg:p-6 lg:pb-14">
           <div className="w-full min-w-0 lg:mx-auto lg:max-w-7xl">
             {children}
           </div>
@@ -307,8 +307,8 @@ const Layout = ({ children, currentPage, onPageChange }: LayoutProps) => {
         className="fixed bottom-0 left-0 right-0 bg-gray-900 text-gray-300 border-t z-50"
         style={{ height: FOOTER_HEIGHT }}
       >
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 h-full flex items-center justify-center">
-          <p className="text-[10px] leading-tight sm:text-sm select-none text-center">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-full flex items-center justify-center">
+          <p className="text-[9px] leading-tight sm:text-sm select-none text-center">
             &copy; {new Date().getFullYear()} All rights reserved.
             Developed With <span className="text-red-500">❤️</span> by Avantro Technologies.
           </p>

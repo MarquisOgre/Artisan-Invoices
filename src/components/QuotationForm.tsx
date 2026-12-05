@@ -122,7 +122,7 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
   };
 
   return (
-    <div className="max-w-4xl mx-auto p-6 space-y-6">
+    <div className="mx-auto w-full min-w-0 max-w-4xl p-3 sm:p-6 space-y-5 sm:space-y-6">
       <Card>
         <div className="flex justify-center">
           <CardTitle>
@@ -213,8 +213,8 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
 
               <div className="space-y-2">
                 {items.map((item, index) => (
-                  <div key={index} className="grid grid-cols-12 gap-2 items-end p-3 border rounded-lg">
-                    <div className="col-span-5">
+                  <div key={index} className="grid min-w-0 grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-2 items-end p-3 border rounded-lg">
+                    <div className="col-span-full min-w-0 sm:col-span-5">
                       <Label className="text-sm">Description</Label>
                       <Input
                         placeholder="Item description"
@@ -222,7 +222,7 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
                         onChange={(e) => updateItem(index, 'description', e.target.value)}
                       />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-full min-w-0 sm:col-span-2">
                       <Label className="text-sm">Qty</Label>
                       <Input
                         type="number"
@@ -250,7 +250,7 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
                         className="bg-muted"
                       />
                     </div>
-                    <div className="col-span-1">
+                    <div className="col-span-full flex justify-end sm:col-span-1">
                       <Button
                         type="button"
                         variant="ghost"
@@ -268,7 +268,7 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
 
             {/* Summary */}
             <div className="flex justify-end">
-              <div className="w-80 space-y-2">
+              <div className="w-full max-w-80 space-y-2">
                 <div className="flex justify-between">
                   <span>Subtotal:</span>
                   <span>₹{subtotal.toFixed(2)}</span>
@@ -297,11 +297,11 @@ const QuotationForm = ({ customers, onSubmit, onCancel, initialData, mode = 'cre
             </div>
 
             {/* Actions */}
-            <div className="flex gap-2 pt-4">
-              <Button type="submit">
+            <div className="flex flex-col-reverse gap-2 pt-4 sm:flex-row sm:justify-end">
+              <Button type="submit" className="w-full sm:w-auto">
                 {mode === 'edit' ? 'Update Quotation' : 'Create Quotation'}
               </Button>
-              <Button type="button" variant="outline" onClick={onCancel}>
+              <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={onCancel}>
                 Cancel
               </Button>
             </div>

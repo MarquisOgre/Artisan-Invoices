@@ -130,11 +130,12 @@ All colors MUST be HSL.
 
 /* Responsive safeguards shared by every application page. */
 @layer base {
-  html { min-width: 320px; width: 100%; -webkit-text-size-adjust: 100%; }
-  body { min-width: 320px; width: 100%; overflow-x: hidden; }
-  #root { min-width: 0; width: 100%; min-height: 100%; }
+  html { min-width: 320px; width: 100%; min-height: 100%; -webkit-text-size-adjust: 100%; }
+  body { min-width: 320px; width: 100%; min-height: 100%; overflow-x: clip; }
+  #root { min-width: 0; width: 100%; min-height: 100dvh; }
   img, svg, video, canvas { max-width: 100%; }
   input, select, textarea, button { min-width: 0; }
+  * { -webkit-tap-highlight-color: transparent; }
 }
 @media (max-width: 639px) {
   main { overflow-wrap: anywhere; }
@@ -142,7 +143,12 @@ All colors MUST be HSL.
   input, select, textarea { font-size: 16px; }
   button, [role="button"] { touch-action: manipulation; }
   .container { width: 100%; max-width: 100%; padding-left: 1rem; padding-right: 1rem; }
-  [role="dialog"] { max-width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; }
+  [role="dialog"] { width: calc(100vw - 1rem); max-width: calc(100vw - 1rem); max-height: calc(100dvh - 1rem); overflow-x: hidden; overflow-y: auto; padding: 1rem; }
+  [data-radix-popper-content-wrapper] { max-width: calc(100vw - 1rem); }
+  .recharts-responsive-container { max-width: 100%; }
+  .recharts-wrapper { max-width: 100%; }
+  main { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  .overflow-x-auto { -webkit-overflow-scrolling: touch; }
   form .grid { min-width: 0; }
   form label { overflow-wrap: anywhere; }
   table { table-layout: auto; }
@@ -154,4 +160,16 @@ All colors MUST be HSL.
   .grid[class*="grid-cols-5"],
   .grid[class*="grid-cols-4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .grid > * { min-width: 0; }
+  .card, [data-card] { min-width: 0; }
+  [role="tablist"] { max-width: 100%; overflow-x: auto; }
+  [role="tab"] { flex-shrink: 0; }
+  .mobile-full-width { width: 100% !important; max-width: 100% !important; }
+  .mobile-action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; width: 100%; }
+  .mobile-action-grid > button { min-width: 0; white-space: normal; }
+  .mobile-form-actions { display: flex; flex-direction: column-reverse; width: 100%; gap: 0.5rem; }
+  .mobile-form-actions > button { width: 100%; }
+}
+@media (max-width: 380px) {
+  .mobile-action-grid { grid-template-columns: minmax(0, 1fr); }
+  h1 { overflow-wrap: anywhere; }
 }
