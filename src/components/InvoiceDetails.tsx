@@ -98,7 +98,7 @@ const InvoiceDetails = ({ invoice, isOpen, onClose }: InvoiceDetailsProps) => {
             onClick={handlePrint}
             variant="outline"
             size="sm"
-            className="absolute right-0"
+            className="absolute right-8"
           >
             <Printer className="mr-2 h-4 w-4" />
             Print
@@ -113,9 +113,9 @@ const InvoiceDetails = ({ invoice, isOpen, onClose }: InvoiceDetailsProps) => {
             <img
               src="/favicon.png"
               alt="Artisan icon"
-              width={96}
-              height={96}
-              className="absolute left-0 h-24 w-24 object-contain"
+              width={64}
+              height={64}
+              className="absolute left-0 h-16 w-16 object-contain"
             />
             <div className="text-center px-28">
               <h2 className="text-2xl font-bold">{companySettings.name || 'ARTISAN APPARELS'}</h2>
