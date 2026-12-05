@@ -265,9 +265,16 @@ const InvoiceList = ({
       invDate.getFullYear() === selectedYear &&
       (selectedMonth === 0 || invDate.getMonth() + 1 === selectedMonth);
   }).sort((a, b) => {
-    const dateDifference = new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime();
-    if (dateDifference !== 0) return dateDifference;
-    return new Date(b.fullInvoice?.created_at || 0).getTime() - new Date(a.fullInvoice?.created_at || 0).getTime();
+    // Keep the on-screen invoice list in descending invoice-number order.
+    // Invoice dates can differ from sequence numbers, so date sorting can show
+    // 032 before 034/033 even though the invoice register should be sequential.
+    const getSequence = (value: string) => {
+      const match = String(value || "").match(/\/(\d+)([A-Z]*)$/);
+      return match ? Number(match[1]) : -1;
+    };
+    const sequenceDifference = getSequence(b.invoiceNumber) - getSequence(a.invoiceNumber);
+    if (sequenceDifference !== 0) return sequenceDifference;
+    return String(b.invoiceNumber || "").localeCompare(String(a.invoiceNumber || ""));
   });
 
   return (
