@@ -41,6 +41,7 @@ interface InvoiceListProps {
   onEditInvoice: (invoice: any) => void;
   onDelete: (invoiceId: string) => void;
   onMarkAsPaid?: (invoiceId: string) => void;
+  onTogglePaymentStatus?: (invoiceId: string, currentStatus: string) => void;
   onSendReminder?: (invoiceId: string) => void;
   onSendToCustomer?: (id: string) => void;
 }
@@ -68,6 +69,7 @@ const InvoiceList = ({
   onEditInvoice,
   onDelete,
   onMarkAsPaid,
+  onTogglePaymentStatus,
   onSendReminder,
   onSendToCustomer
 }: InvoiceListProps) => {
@@ -238,22 +240,38 @@ const InvoiceList = ({
     printWindow.document.close();
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: string, invoiceId?: string) => {
     const statusLower = status?.toLowerCase() || 'unpaid';
     const variants: Record<string, any> = {
-      unpaid: { variant: "secondary", label: "Unpaid", icon: Clock },
-      paid: { variant: "default", label: "Paid", className: "bg-success text-success-foreground", icon: CheckCircle },
+      unpaid: { variant: "destructive", label: "Unpaid", icon: Clock, className: "bg-red-600 text-white hover:bg-red-700" },
+      sent: { variant: "destructive", label: "Unpaid", icon: Clock, className: "bg-red-600 text-white hover:bg-red-700" },
+      paid: { variant: "default", label: "Paid", className: "bg-green-600 text-white hover:bg-green-700", icon: CheckCircle },
       advance: { variant: "default", label: "Advance", className: "bg-warning text-warning-foreground", icon: Banknote }
     };
 
     const config = variants[statusLower] || variants.unpaid;
     const Icon = config.icon;
-    return (
+    const badge = (
       <Badge variant={config.variant} className={config.className}>
         <Icon className="mr-1 h-3 w-3" />
         {config.label}
       </Badge>
     );
+
+    if (invoiceId && (statusLower === "paid" || statusLower === "unpaid" || statusLower === "sent") && onTogglePaymentStatus) {
+      return (
+        <button
+          type="button"
+          className="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          onClick={() => onTogglePaymentStatus(invoiceId, statusLower)}
+          aria-label={`Change payment status from ${config.label}`}
+          title="Click to change payment status"
+        >
+          {badge}
+        </button>
+      );
+    }
+    return badge;
   };
 
   const filteredInvoices = displayInvoices.filter(invoice => {
@@ -377,7 +395,7 @@ const InvoiceList = ({
                       <TableCell>{invoice.customer}</TableCell>
                       <TableCell>{invoice.shirtSizes}</TableCell>
                       <TableCell>₹{(invoice.amount || 0).toLocaleString()}</TableCell>
-                      <TableCell>{getStatusBadge(invoice.status)}</TableCell>
+                      <TableCell>{getStatusBadge(invoice.status, invoice.id)}</TableCell>
                       <TableCell>{invoice.date}</TableCell>
                       <TableCell className={invoice.status === "overdue" ? "text-destructive font-medium" : ""}>
                         {invoice.dueDate}
@@ -478,7 +496,7 @@ const InvoiceList = ({
                     <p className="break-words font-semibold">{invoice.invoiceNumber}</p>
                     <p className="mt-1 break-words text-sm text-muted-foreground">{invoice.customer}</p>
                   </div>
-                  {getStatusBadge(invoice.status)}
+                  {getStatusBadge(invoice.status, invoice.id)}
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
                   <div><p className="text-xs text-muted-foreground">Amount</p><p className="mt-1 font-semibold">₹{(invoice.amount || 0).toLocaleString("en-IN")}</p></div>
