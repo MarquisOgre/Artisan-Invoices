@@ -253,6 +253,30 @@ const Index = () => {
     }
   };
 
+  const handleTogglePaymentStatus = async (invoiceId: string, currentStatus: string) => {
+    const nextStatus = currentStatus.toLowerCase() === "paid" ? "unpaid" : "paid";
+    try {
+      const updatedInvoice = await updateInvoice(invoiceId, nextStatus === "paid"
+        ? { status: "paid", paid_date: new Date().toISOString().split("T")[0] }
+        : { status: "unpaid", paid_date: null }
+      );
+      if (!updatedInvoice) throw new Error("Failed to update invoice");
+      toast({
+        title: nextStatus === "paid" ? "Invoice marked as paid" : "Invoice marked as unpaid",
+        description: nextStatus === "paid"
+          ? "The invoice payment status has been updated."
+          : "The invoice has been moved back to unpaid."
+      });
+    } catch (error) {
+      console.error("Error toggling invoice payment status:", error);
+      toast({
+        title: "Error",
+        description: "Failed to update invoice payment status. Please try again.",
+        variant: "destructive"
+      });
+    }
+  };
+
   const handleMarkAsPaid = async (invoiceId: string) => {
     try {
       const currentDate = new Date().toISOString().split('T')[0];
@@ -389,6 +413,7 @@ const Index = () => {
             onEditInvoice={handleEditInvoice}
             onDelete={deleteInvoice}
             onMarkAsPaid={handleMarkAsPaid}
+            onTogglePaymentStatus={handleTogglePaymentStatus}
             onSendReminder={handleSendReminder}
             onSendToCustomer={handleSendQuotationToCustomer}
           />
