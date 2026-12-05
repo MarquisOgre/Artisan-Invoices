@@ -161,7 +161,9 @@ export default function Auth() {
       {/* Auth Card */}
       <div className="z-10 w-full max-w-md p-8 rounded-2xl shadow-2xl bg-white/10 backdrop-blur-md border border-white/20">
         <div className="flex flex-col items-center space-y-4 mb-6">
-          <img src="/favicon.png" alt="Artisan Logo" className="w-24 h-24 object-contain" />
+          <div className="flex h-28 w-28 items-center justify-center rounded-2xl bg-white p-3 shadow-xl ring-1 ring-black/5">
+            <img src="/favicon.png" alt="Artisan Logo" className="h-full w-full object-contain" />
+          </div>
           <h1 className="text-3xl font-bold text-white">ARTISAN</h1>
           <h2 className="text-lg text-white/80">
             {isLogin ? "Welcome Back" : "Create Account"}
