@@ -15,6 +15,7 @@ export interface Quotation {
   gst_amount: number | null;
   discount: number | null;
   status: string;
+  invoice_id?: string | null;
   items: any[];
   notes?: string | null;
   customer_name: string;
