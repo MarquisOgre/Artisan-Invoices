@@ -625,30 +625,44 @@ const Index = () => {
                     "Changing this quotation to Sent will permanently delete its linked invoice. Continue?"
                   );
                   if (!confirmed) return;
-
-                  const deleted = await deleteInvoice(linkedInvoiceId);
-                  if (!deleted) {
-                    toast({
-                      title: "Invoice was not deleted",
-                      description: "The quotation status was not changed. Check whether the invoice has linked payments.",
-                      variant: "destructive"
-                    });
-                    return;
-                  }
                 }
 
                 const reverted = await updateQuotation(quotationId, {
                   status: "sent",
                   invoice_id: null
                 } as any);
-                if (reverted) {
+                if (!reverted) {
                   toast({
-                    title: "Quotation reverted to Sent",
-                    description: linkedInvoiceId
-                      ? "Its linked invoice was deleted."
-                      : "No linked invoice was recorded for this older conversion, so only the quotation status was changed."
+                    title: "Could not revert quotation",
+                    description: "The quotation was not changed and its invoice was kept.",
+                    variant: "destructive"
                   });
+                  return;
                 }
+
+                if (linkedInvoiceId) {
+                  const deleted = await deleteInvoice(linkedInvoiceId);
+                  if (!deleted) {
+                    // Restore the quotation link if the invoice could not be deleted.
+                    await updateQuotation(quotationId, {
+                      status: "invoiced",
+                      invoice_id: linkedInvoiceId
+                    } as any);
+                    toast({
+                      title: "Invoice was not deleted",
+                      description: "The quotation was restored to Invoiced. Check whether the invoice has linked payments.",
+                      variant: "destructive"
+                    });
+                    return;
+                  }
+                }
+
+                toast({
+                  title: "Quotation reverted to Sent",
+                  description: linkedInvoiceId
+                    ? "Its linked invoice was deleted."
+                    : "No linked invoice was recorded for this older conversion, so only the quotation status was changed."
+                });
                 return;
               }
 
